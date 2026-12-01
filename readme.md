@@ -9,6 +9,7 @@ Creates a socket organizer using OpenSCAD meant for 3D printing. I didn't like a
 - overall_height - The height of the organizer. I typically make mine about 10mm high to keep them a little more secure.
 - spacing_offset - This parameter allows you to space the sockets out more, needed for sockets like ball swivel style where the base is smaller than the socket head.
 - drive_size - size of square socket drive. 0.250 for 1/4, 0.375 for 3/8, 0.500 for 1/2. You can cheat this up a little bit (a few thousandths) if you like the sockets to stick more. 
+- glue_together - fillets only one end, allowing two adapters to be glued together for a single adapter longer than the build plate
 
 ## Upcoming
 - combine drive sizes
@@ -22,6 +23,4 @@ Creates a socket organizer using OpenSCAD meant for 3D printing. I didn't like a
 - 0.4.1 - Updated socket nub chamfered top as the original calculation didn't work with the updated drive size
 - 0.5.0 - Added error checking for user inputs
 - 0.5.1 - Incorrect socket hole error checking fixed
-
-## Credits
-[RoundedCube By Daniel Upshaw](https://danielupshaw.com/openscad-rounded-corners/)
+- 0.6.0 - Added ability to only fillet one end with the glue_together parameter. Remvoed the roundedcube module in favor of my own createbody module. 
