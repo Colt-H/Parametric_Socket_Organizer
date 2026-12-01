@@ -1,10 +1,10 @@
 // user variables
-socket_diameter = 27; // measured diameter of the sockets
+socket_diameter = 13; // measured diameter of the sockets
 socket_clearance = 1.5; // added to diameter
-number_of_sockets = 7;
+number_of_sockets = 5;
 overall_height = 10; // overall height of the organizer
 spacing_offset = 0; // use this for sockets that are wider than the base of the socket
-drive_size = .5;
+drive_size = .245;
 
 // constants
 floor_depth = 2;

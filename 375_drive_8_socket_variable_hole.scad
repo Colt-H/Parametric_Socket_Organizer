@@ -1,14 +1,16 @@
 // user variables
-socket_diameters = [26, 24, 22, 20, 18, 17, 17, 17]; // measured diameter of the sockets
+socket_diameters = [19, 19, 19, 19, 13, 13, 13]; // measured diameter of the sockets
 socket_clearance = 1.5; // added to diameter
-number_of_sockets = 8;
+number_of_sockets = 7;
 overall_height = 10; // overall height of the organizer
 spacing_offset = 0; // use this for sockets that are wider than the base of the socket
 drive_size = .370;
+drive_size_2 = .245;
 
 // constants
 floor_depth = 2;
 socket_nub = drive_size * 25.4; // convert from standard to metric
+socket_nub_2 = drive_size_2 * 25.4;
 
 // calculated variables
 socket_nodes = [ for (j = [0:1:number_of_sockets - 1]) (socket_diameters[j] + spacing_offset + 2)];
@@ -111,8 +113,8 @@ difference() {
 		translate(v = [socket_nodes[0] + socket_nodes[1] + socket_nodes[2] + socket_nodes[3] + socket_nodes[4] + socket_nodes[5] + (socket_nodes[6] / 2), (overall_width / 2), floor_depth])
 			cylinder(h= socket_hole_depth + 1, r = socket_hole_radii[6]);
 
-		translate(v = [socket_nodes[0] + socket_nodes[1] + socket_nodes[2] + socket_nodes[3] + socket_nodes[4] + socket_nodes[5] + socket_nodes[6] + (socket_nodes[7] / 2), (overall_width / 2), floor_depth])
-			cylinder(h= socket_hole_depth + 1, r = socket_hole_radii[7]);
+		// translate(v = [socket_nodes[0] + socket_nodes[1] + socket_nodes[2] + socket_nodes[3] + socket_nodes[4] + socket_nodes[5] + socket_nodes[6] + (socket_nodes[7] / 2), (overall_width / 2), floor_depth])
+		// 	cylinder(h= socket_hole_depth + 1, r = socket_hole_radii[7]);
 
 
 }
@@ -130,16 +132,16 @@ translate(v = [socket_nodes[0] + socket_nodes[1] + socket_nodes[2] + (socket_nod
     cube([socket_nub, socket_nub, socket_hole_depth], center = true);
 
 translate(v = [socket_nodes[0] + socket_nodes[1] + socket_nodes[2] + socket_nodes[3] + (socket_nodes[4] / 2), (overall_width / 2), (floor_depth + (socket_hole_depth / 2) - 2)])
-    cube([socket_nub, socket_nub, socket_hole_depth], center = true);
+    cube([socket_nub_2, socket_nub_2, socket_hole_depth], center = true);
 
 translate(v = [socket_nodes[0] + socket_nodes[1] + socket_nodes[2] + socket_nodes[3] + socket_nodes[4] + (socket_nodes[5] / 2), (overall_width / 2), (floor_depth + (socket_hole_depth / 2) - 2)])
-    cube([socket_nub, socket_nub, socket_hole_depth], center = true);
+    cube([socket_nub_2, socket_nub_2, socket_hole_depth], center = true);
 
 translate(v = [socket_nodes[0] + socket_nodes[1] + socket_nodes[2] + socket_nodes[3] + socket_nodes[4] + socket_nodes[5] + (socket_nodes[6] / 2), (overall_width / 2), (floor_depth + (socket_hole_depth / 2) - 2)])
-    cube([socket_nub, socket_nub, socket_hole_depth], center = true);
+    cube([socket_nub_2, socket_nub_2, socket_hole_depth], center = true);
 
-translate(v = [socket_nodes[0] + socket_nodes[1] + socket_nodes[2] + socket_nodes[3] + socket_nodes[4] + socket_nodes[5] + socket_nodes[6] + (socket_nodes[7] / 2), (overall_width / 2), (floor_depth + (socket_hole_depth / 2) - 2)])
-    cube([socket_nub, socket_nub, socket_hole_depth], center = true);
+// translate(v = [socket_nodes[0] + socket_nodes[1] + socket_nodes[2] + socket_nodes[3] + socket_nodes[4] + socket_nodes[5] + socket_nodes[6] + (socket_nodes[7] / 2), (overall_width / 2), (floor_depth + (socket_hole_depth / 2) - 2)])
+//     cube([socket_nub_2, socket_nub_2, socket_hole_depth], center = true);
 
 
 //pyramid
@@ -161,16 +163,16 @@ translate(v = [socket_nodes[0] + socket_nodes[1] + socket_nodes[2] + (socket_nod
 
 translate(v = [socket_nodes[0] + socket_nodes[1] + socket_nodes[2] + socket_nodes[3] + (socket_nodes[4] / 2), (overall_width / 2), (floor_depth + (socket_hole_depth) - 2.001)])
     rotate([0, 0, 45])
-    cylinder(h = 2, r1 = socket_nub - (socket_nub / 3), r2 = socket_nub / 3.5, $fn = 4);
+    cylinder(h = 2, r1 = socket_nub_2 - (socket_nub_2 / 3), r2 = socket_nub_2 / 3.5, $fn = 4);
 
 translate(v = [socket_nodes[0] + socket_nodes[1] + socket_nodes[2] + socket_nodes[3] + socket_nodes[4] + (socket_nodes[5] / 2), (overall_width / 2), (floor_depth + (socket_hole_depth) - 2.001)])
 	rotate([0, 0, 45])
-    cylinder(h = 2, r1 = socket_nub - (socket_nub / 3), r2 = socket_nub / 3.5, $fn = 4);
+    cylinder(h = 2, r1 = socket_nub_2 - (socket_nub_2 / 3), r2 = socket_nub_2 / 3.5, $fn = 4);
 
 translate(v = [socket_nodes[0] + socket_nodes[1] + socket_nodes[2] + socket_nodes[3] + socket_nodes[4] + socket_nodes[5] + (socket_nodes[6] / 2), (overall_width / 2), (floor_depth + (socket_hole_depth) - 2.001)])
 	rotate([0, 0, 45])
-    cylinder(h = 2, r1 = socket_nub - (socket_nub / 3), r2 = socket_nub / 3.5, $fn = 4);
+    cylinder(h = 2, r1 = socket_nub_2 - (socket_nub_2 / 3), r2 = socket_nub_2 / 3.5, $fn = 4);
 
-translate(v = [socket_nodes[0] + socket_nodes[1] + socket_nodes[2] + socket_nodes[3] + socket_nodes[4] + socket_nodes[5] + socket_nodes[6] + (socket_nodes[7] / 2), (overall_width / 2), (floor_depth + (socket_hole_depth) - 2.001)])
-	rotate([0, 0, 45])
-    cylinder(h = 2, r1 = socket_nub - (socket_nub / 3), r2 = socket_nub / 3.5, $fn = 4);
+// translate(v = [socket_nodes[0] + socket_nodes[1] + socket_nodes[2] + socket_nodes[3] + socket_nodes[4] + socket_nodes[5] + socket_nodes[6] + (socket_nodes[7] / 2), (overall_width / 2), (floor_depth + (socket_hole_depth) - 2.001)])
+// 	rotate([0, 0, 45])
+//     cylinder(h = 2, r1 = socket_nub_2 - (socket_nub_2 / 3), r2 = socket_nub_2 / 3.5, $fn = 4);
