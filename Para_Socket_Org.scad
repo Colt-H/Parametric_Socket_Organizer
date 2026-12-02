@@ -20,9 +20,14 @@ socket_hole_radii = [ for (i = [0 : 1 : len(user_socket_diameters) - 1])
 ];
 
 // convert drive sizes
-socket_nubs = [ for (i = [0 : 1 : len(user_drive_sizes) - 1])
-  (user_drive_sizes[i] * 25.4)
-];
+socket_nubs = len(user_drive_sizes) != 1 ? 
+	[ for (i = [0 : 1 : len(user_drive_sizes) - 1])
+  		(user_drive_sizes[i] * 25.4)
+	]
+	:
+	[ for (i = [0 : 1 : len(socket_node_lens) - 1])
+  		(user_drive_sizes[0] * 25.4)
+	];
 
 // create body function
 module createbody(length = 50, width = 10, height = 5, radius = 2, one_end = 0) {
