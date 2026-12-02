@@ -1,31 +1,30 @@
 // user variables
-socket_diameter = 13; // measured diameter of the sockets
+user_socket_diameters = [10, 15, 17, 19, 21, 23]; // measured diameter of the sockets
+user_drive_sizes = [.250, .250, .375, .375, .375, .500]; // drive size of individual sockets, one value makes them all the same
 socket_clearance = 1.5; // added to diameter
-number_of_sockets = 6;
 overall_height = 10; // overall height of the organizer
 spacing_offset = 0; // use this for sockets that are wider than the base of the socket
-drive_size = .245; // I normally subtract about 0.005 to make the sockets easier to remove
 glue_together = 0; // removes the rounded edge from one end to be able to glue to another one
 
 // constants
 floor_depth = 2;
-socket_nub = drive_size * 25.4; // convert from standard to metric
 
-// calculated variables
-overall_width = socket_diameter + 6;
-socket_node_len = socket_diameter + spacing_offset + 2;
-socket_hole_radius = (socket_diameter + socket_clearance) / 2;
-socket_hole_depth = overall_height - floor_depth;
+// create node lengths
+socket_node_lens = [ for (i = [0 : 1 : len(user_socket_diameters) - 1])
+  user_socket_diameters[i] + spacing_offset + 2
+];
 
-// parameter verification
-assert(socket_diameter > socket_nub, "Socket diameter is too small for drive size.");
-assert((socket_node_len / 2) + (socket_node_len) > (socket_diameter + socket_clearance), "Socket spacing smaller than sockets, increase spacing offset.");
-assert((socket_hole_radius * 2) >= socket_diameter, "Socket hole too small, increase socket clearance.");
-assert(socket_hole_depth > 0, "Socket hole invalid, increase overall height.");
-assert(drive_size < 1, "Socket drive size should be entered in SAE units.");
+// create socket radii
+socket_hole_radii = [ for (i = [0 : 1 : len(user_socket_diameters) - 1])
+  (user_socket_diameters[i] + socket_clearance) / 2
+];
 
-$fs = 0.15;
+// convert drive sizes
+socket_nubs = [ for (i = [0 : 1 : len(user_drive_sizes) - 1])
+  (user_drive_sizes[i] * 25.4)
+];
 
+// create body function
 module createbody(length = 50, width = 10, height = 5, radius = 2, one_end = 0) {
 	hull() {
     	translate([radius, radius, 0])
@@ -46,21 +45,38 @@ module createbody(length = 50, width = 10, height = 5, radius = 2, one_end = 0) 
 	}
 }
 
+// sum all node lengths
+function add2(v) = [for(p=v) 1]*v;
+
+// sum n values of node lengths
+function sum_first(v, n) =
+    n <= 0 ? 0 : v[n-1] + sum_first(v, n-1);
+
+// find max value
+function index_max(l) = search(max(l), l)[0];
+
+overall_len = add2(socket_node_lens);
+echo(overall_len);
+overall_width = user_socket_diameters[index_max(user_socket_diameters)] + 6;
+socket_hole_depth = overall_height - floor_depth;
+
+$fs = 0.15;
+
 // create overall holder
 difference() {
-    createbody(length = socket_node_len * number_of_sockets, width = overall_width, height = overall_height, radius = 3, one_end = glue_together);
-    for (i = [0:1:number_of_sockets - 1]) {
+    createbody(length = overall_len, width = overall_width, height = overall_height, radius = 3, one_end = glue_together);
+    for (i = [0:len(socket_node_lens) - 1]) {
         // create holes
-        translate(v = [((socket_node_len / 2) + (socket_node_len * i)), (overall_width / 2), floor_depth])  
-            cylinder(h = socket_hole_depth + 1, r = socket_hole_radius);
+        translate(v = [((socket_node_lens[i] / 2) + sum_first(socket_node_lens, i)), (overall_width / 2), floor_depth])  
+            cylinder(h = socket_hole_depth + 1, r = socket_hole_radii[i]);
     }
 }
 
-for (i = [0:1:number_of_sockets - 1]) {
+for (i = [0:len(socket_node_lens) - 1]) {
     // add nubs
-    translate(v = [((socket_node_len * i) + (socket_node_len / 2)), (overall_width / 2), (floor_depth + (socket_hole_depth / 2) - 2)])
-        cube([socket_nub, socket_nub, socket_hole_depth], center = true);
-    translate(v = [((socket_node_len * i) + (socket_node_len / 2)), (overall_width / 2), (floor_depth + (socket_hole_depth) - 2.001)])
+    translate(v = [((socket_node_lens[i] / 2) + sum_first(socket_node_lens, i)), (overall_width / 2), (floor_depth + (socket_hole_depth / 2) - 2)])
+        cube([socket_nubs[i], socket_nubs[i], socket_hole_depth], center = true);
+    translate(v = [((socket_node_lens[i] / 2) + sum_first(socket_node_lens, i)), (overall_width / 2), (floor_depth + (socket_hole_depth) - 2.001)])
         rotate([0, 0, 45])
-        cylinder(h = 2, r1 = socket_nub - (socket_nub / 3), r2 = socket_nub / 3.5, $fn = 4);
+        cylinder(h = 2, r1 = socket_nubs[i] - (socket_nubs[i] / 3), r2 = socket_nubs[i] / 3.5, $fn = 4);
 }
