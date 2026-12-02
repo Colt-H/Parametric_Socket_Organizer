@@ -1,10 +1,10 @@
 // user variables
-user_socket_diameters = [10, 15, 17, 19, 21, 23]; // measured diameter of the sockets
-user_drive_sizes = [.250, .250, .375, .375, .375, .500]; // drive size of individual sockets, one value makes them all the same
-socket_clearance = 1.5; // added to diameter
+user_socket_diameters = [18, 18, 17, 17, 17]; // measured diameter of the sockets
+user_drive_sizes = [.370]; // drive size of individual sockets, one value makes them all the same
+socket_clearance = 1; // added to diameter
 overall_height = 10; // overall height of the organizer
 spacing_offset = 0; // use this for sockets that are wider than the base of the socket
-glue_together = 0; // removes the rounded edge from one end to be able to glue to another one
+glue_together = 1; // removes the rounded edge from one end to be able to glue to another one
 
 // constants
 floor_depth = 2;
@@ -61,7 +61,6 @@ function sum_first(v, n) =
 function index_max(l) = search(max(l), l)[0];
 
 overall_len = add2(socket_node_lens);
-echo(overall_len);
 overall_width = user_socket_diameters[index_max(user_socket_diameters)] + 6;
 socket_hole_depth = overall_height - floor_depth;
 
